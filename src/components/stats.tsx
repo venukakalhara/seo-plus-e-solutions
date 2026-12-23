@@ -2,10 +2,10 @@
 import { useLanguage } from './language';
 
 const figures = [
-  [BriefcaseBusiness, '50+', 'Projects completed', 'අවසන් කළ ව්‍යාපෘති'],
-  [UsersRound, '30+', 'Happy clients', 'තෘප්තිමත් පාරිභෝගිකයන්'],
-  [Award, '5+', 'Years of experience', 'වසරක අත්දැකීම්'],
-  [Headset, '24/7', 'Client support', 'පාරිභෝගික සහාය'],
+  [BriefcaseBusiness, '50+', 'Projects Completed', 'අවසන් කළ ව්‍යාපෘති'],
+  [UsersRound, '30+', 'Happy Clients', 'තෘප්තිමත් පාරිභෝගිකයන්'],
+  [Award, '5+', 'Years of Experience', 'වසරක අත්දැකීම්'],
+  [Headset, '24/7', 'Client Support', 'පාරිභෝගික සහාය'],
 ] as const;
 
 export function Stats() {

@@ -5,15 +5,11 @@ import Link from './localized-link';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ChartNoAxesCombined, ArrowUpRight, Globe, Search, Settings, CirclePlay, X, Pause, Play } from 'lucide-react';
 import { useLanguage } from './language';
+import { services } from '@/lib/content';
 import { Stats } from './stats';
 import { HeroMotion } from './hero-motion';
 
-const services = [
-  {icon:Globe,name:['Web Development','වෙබ් අඩවි නිර්මාණය'],text:['Modern, high-performance websites tailored to your business needs.','ඔබේ ව්‍යාපාරයේ අවශ්‍යතාවන්ට ගැළපෙන නවීන, කාර්යක්ෂම වෙබ් අඩවි.']},
-  {icon:ChartNoAxesCombined,name:['Digital Marketing','ඩිජිටල් අලෙවිකරණය'],text:['Data-driven strategies to increase your brand visibility and customers.','ඔබේ සන්නාමයේ දෘශ්‍යතාව සහ පාරිභෝගික පිරිස වැඩි කිරීමට දත්ත මත පදනම් වූ උපායමාර්ග.']},
-  {icon:Settings,name:['Business Automation','ව්‍යාපාර ස්වයංක්‍රීයකරණය'],text:['Streamline your operations with smart automation solutions.','සුහුරු ස්වයංක්‍රීය විසඳුම් සමඟ ඔබේ මෙහෙයුම් කාර්යක්ෂම කරන්න.']},
-  {icon:Search,name:['SEO Solutions','SEO විසඳුම්'],text:['Improve your search rankings and drive organic growth.','ඔබේ සෙවුම් ස්ථාන දියුණු කර ස්වාභාවික වර්ධනයක් ඇති කරන්න.']},
-];
+const serviceIcons = [Globe, ChartNoAxesCombined, Settings, Search];
 
 export function ReferenceHome({motion=false,onToggleMotion}:{motion?:boolean;onToggleMotion?:()=>void}) {
  const {t}=useLanguage();
@@ -40,7 +36,17 @@ export function ReferenceHome({motion=false,onToggleMotion}:{motion?:boolean;onT
      <h2>{t('What we do','අපි කරන දේ')}</h2></div>
      <Link href="/services" className="text-link">{t('View all services','සියලු සේවා බලන්න')} <ArrowRight size={18}/></Link>
     </div>
-    <div className="matched-service-grid">{services.map((s,i)=><Link data-reveal href="/services" key={s.name[0]} className={`matched-service-card matched-service-${i}`}><div className="matched-service-icon"><s.icon size={35} strokeWidth={1.8}/></div><h3>{t(s.name[0],s.name[1])}</h3><p>{t(s.text[0],s.text[1])}</p><ArrowUpRight className="service-arrow" size={21} aria-hidden="true"/></Link>)}</div>
+    <div className="matched-service-grid">
+     {services.map((service,index)=>{
+      const Icon=serviceIcons[index];
+      return <Link data-reveal href={`/services#${service.slug}`} key={service.slug} className={`matched-service-card matched-service-${index}`}>
+       <div className="matched-service-icon"><Icon size={35} strokeWidth={1.8} aria-hidden="true"/></div>
+       <h3>{t(service.en,service.si)}</h3>
+       <p>{t(service.description[0],service.description[1])}</p>
+       <ArrowUpRight className="service-arrow" size={21} aria-hidden="true"/>
+      </Link>;
+     })}
+    </div>
    </div>
   </section>
  </div>;

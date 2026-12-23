@@ -193,3 +193,41 @@ button,a{touch-action:manipulation}
  html[lang=si] .matched-actions{gap:12px}
  html[lang=si] .matched-actions .button{font-size:12px;padding-inline:8px;gap:6px}
 }
+
+
+/* Service selection and enquiry feedback */
+.reference-services .service-card:target{
+ border-color:var(--gold);
+ background:linear-gradient(135deg,#282317,#0b111b 65%);
+}
+.message-help,.store-result-count,.order-summary dl>div{
+ display:flex;
+ align-items:baseline;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:8px;
+ font-variant-numeric:tabular-nums;
+ color:#bcc6d3;
+ font-size:13px;
+}
+.reference-services .service-card h2{font-size:19px;font-weight:600;letter-spacing:-.025em;margin-bottom:14px}
+.message-help{margin:-10px 0 18px}
+.contact-form [role=alert]{color:#ffb8b1;line-height:1.6;font-size:14px}
+.contact-form [role=alert]:empty{display:none}
+.tracking-link{margin-bottom:22px}
+.store-result-count{margin:0 0 24px}
+.store-result-count button,.copy-code{border:0;background:none;color:var(--gold);cursor:pointer;padding:8px 0}
+.store-result-count button:hover,.copy-code:hover{color:white}
+.subscription-card .copy-code{display:flex;margin:0 0 12px;align-items:center;gap:8px}
+main.tracking-page{max-width:650px;padding:clamp(44px,6vw,88px) 0;min-height:65vh}
+.tracking-panel h1{font-size:clamp(32px,4vw,50px);font-weight:600;letter-spacing:-.045em;line-height:1.2;margin:18px 0 32px}
+.tracking-panel .contact-form,.order-summary{padding:clamp(20px,3vw,36px);border-radius:14px}
+.tracking-panel #code-hint{font-size:14px;color:#b7c2d1;line-height:1.7;margin:0}
+.tracking-panel input{font-family:ui-monospace,monospace}
+.tracking-panel .button{margin-top:22px}
+.tracking-panel [role=alert]:not(:empty){margin-top:14px}
+.order-summary{margin-top:20px;background:#090f17;border:1px solid #ffffff25;overflow-wrap:anywhere}
+.order-summary h2{font-size:22px;margin-bottom:18px}
+.order-summary dl>div{font-size:15px;padding:12px 0;border-top:1px solid #ffffff17}
+.order-summary dd{font-weight:500;color:white}
+.order-summary dl>div:first-child dd{color:var(--gold)}

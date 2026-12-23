@@ -42,6 +42,17 @@ try {
     await delay(300);
   }
   assert.ok(ready, output);
+  const emptyStore=await (await request('/store')).text();
+  assert.ok(emptyStore.includes('href="/contact?service=subscription"'));
+  assert.ok(!emptyStore.includes('class="store-filters"'));
+  for(const prefix of ['', '/si']){
+    const services=await (await request(prefix+'/services')).text();
+    assert.ok(services.includes(`href="${prefix}/contact?service=seo"`));
+    const quote=await (await request(prefix+'/contact?service=seo')).text();
+    assert.match(quote, /<option[^>]*value="SEO Solutions"[^>]*selected/);
+    assert.ok(quote.includes(`href="${prefix ? '' : '/si'}/contact?service=seo"`));
+  }
+  console.log('PASS: empty store, service links and bilingual quote selection.');
   assert.equal((await request('/api/admin/data', { authenticated: false })).status, 401);
   assert.equal((await request('/api/admin/data', { method: 'POST', authenticated: false, body: {type:'product',value:{}} })).status, 401);
   let response = await request('/api/admin/session', { method:'POST', body:{password:'incorrect'} });
