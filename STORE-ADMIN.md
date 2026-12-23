@@ -104,3 +104,82 @@ The chart groups activity into 1, 3 or 9 days depending on the period.
 Select a group for the exact dates and counts. **Export CSV** downloads daily
 totals without customer details. **Needs attention** and **Catalogue & content**
 cover all dates. Use **Refresh** to load the latest records.
+
+## Billing and PDF files
+
+In **Admin → Billing**, choose **New quotation** or **New invoice**. Start with a
+website enquiry, a non-cancelled order or a blank form. Order prices come from
+the saved order. For enquiries, supply your own rates. Set the issue and expiry
+or payment date, review the items and discount, then choose **Save & preview**.
+Amounts are LKR with two decimal places. Only customer-facing terms belong
+in the notes field. Internal follow-up notes are never copied into a document.
+
+Use **Print / Save PDF** and choose Save as PDF in the browser. Use A4 paper
+and turn off browser headers and footers. The current admin language sets the
+document labels. The original entered text is preserved. Use **Convert to
+invoice** on a quotation to create a separate invoice with its own number and
+payment date. Saving does not take payment, send email or change an order.
+Saved documents are permanent snapshots. Search by customer, document ID or
+source reference to reopen them.
+
+## Admin email alerts
+
+**Admin → Alerts** lists new enquiries, pending orders and upcoming or overdue
+renewals even when email is disabled. Use **Subscriptions** to manage dates for confirmed or completed orders.
+An order without a subscription can also use the optional expiry field in Orders. The scheduled
+job begins checking seven Sri Lankan calendar days before expiry. Update the
+date after renewal. Clearing it or cancelling the order removes an unsent reminder.
+Overdue items stay on the dashboard. Each order and expiry date has one email job.
+
+Configure server-only environment variables from .env.example. Keep keys out of
+client code and Git. Set RESEND_API_KEY, NOTIFY_FROM (verified sender) and
+NOTIFY_TO (one admin inbox). Set NEXT_PUBLIC_SITE_URL to the deployed HTTPS
+origin for the dashboard link. Set CRON_SECRET to a private random token.
+Restart or redeploy after configuration. The sender uses the
+[Resend email API](https://resend.com/docs/api-reference/emails/send-email).
+
+New website orders and enquiries queue an admin email with the reference,
+without customer details or the tracking code. Delivery is attempted after
+the website response. Jobs queued while disabled can be delivered after
+configuration. The Alerts panel shows pending jobs, retries and the last
+provider acceptance. Acceptance does not confirm inbox delivery.
+
+The Vercel schedule in vercel.json requests /api/cron/notifications daily
+at 03:00 UTC. On other hosts schedule a GET to that route with an
+Authorization header containing Bearer followed by a space and CRON_SECRET.
+The endpoint processes up to ten pending jobs per call. Schedule more frequent
+runs on higher volume sites. Failures retry on a later eligible run.
+Check the scheduler logs and Alerts panel after deployment.
+
+Local verification uses npm run test:integration and
+node --experimental-strip-types scripts/test-notifications.mjs.
+No live email provider is needed for either test.
+
+
+## Subscription management
+
+1. Confirm a customer order in **Orders** or record one manually with a product
+   and contact details. Confirmed and completed orders appear in **Subscriptions**.
+2. Open the record and choose **Start subscription**. Verify the start date,
+   inclusive expiry and full period price across all seats. Existing order
+   expiry dates are suggested, not inferred from the plan name.
+3. Mark **Payment received in full** only after checking the payment. Set the
+   actual receipt date. **Payments received** sums full payments by receipt
+   month in LKR. It includes payments retained on cancelled orders. Partial
+   settlements and refunds are not tracked. This total is separate from order
+   value on Overview. Correct the payment date or clear an incorrect entry
+   with **Update payment** on the corresponding history row.
+4. **Renew** adds a non-overlapping period. The previous price is suggested.
+   Check it before saving. Use **Edit latest period** to correct that period.
+   The latest expiry controls reminders. Changing an order's product or seat
+   count after activation requires a separate order. Cancel in Orders to stop
+   future reminders without erasing history.
+5. Open **Alerts** to view upcoming or overdue subscriptions. **Draft WhatsApp
+   reminder** opens a prefilled message for a valid number. Check the recipient
+   and send it yourself. Use an international prefix outside Sri Lanka.
+6. In **Billing**, select the specific subscription period to prefill an invoice.
+   A saved invoice is independent of payment status and does not record a sale twice.
+
+The active count excludes expiring, expired, scheduled and cancelled records.
+Expiring soon includes today through seven calendar days ahead in Sri Lanka.
+The unpaid filter checks all periods. Refresh the view to update the date and data.

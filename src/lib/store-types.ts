@@ -8,10 +8,19 @@ export type Entry = {
   summary: string; summarySi: string; body: string; bodySi: string;
   published: boolean; updatedAt: string;
 };
+export type SubscriptionTerm = {
+  start: string;
+  end: string;
+  amount: number; // Total for this term in LKR cents, across all seats.
+  paidOn: string | null;
+};
 export type Order = {
+  terms?: SubscriptionTerm[];
+  revision?: number;
   id: string; productId: string; productTitle: string; customer: string;
   phone: string; quantity: number; unitPrice: number; duration: string;
   status: 'pending' | 'confirmed' | 'completed' | 'cancelled';
+  expiresOn?: string;
   notes: string; createdAt: string; updatedAt: string;
 };
 export const enquiryStatuses = ['new', 'contacted', 'quoted', 'closed'] as const;
@@ -22,4 +31,12 @@ export type EnquiryRecord = {
   updatedAt?: string;
   revision?: number;
   phone?: string; id: string; name: string; email: string; service: string; message: string; createdAt: string };
-export type DashboardData = { products: Product[]; entries: Entry[]; orders: Order[]; enquiries: EnquiryRecord[] };
+export type BillingItem = {description:string;quantity:number;rate:number};
+export type BillingDocument = {
+  id:string;kind:'invoice'|'quotation';customer:string;contact:string;issued:string;until:string;
+  items:BillingItem[];notes:string;discount:number;source:string;
+};
+export type DashboardData = {
+  documents:BillingDocument[];
+  notifications:{configured:boolean;scheduled:boolean;waiting:number;retries:number;latest:number};
+ products: Product[]; entries: Entry[]; orders: Order[]; enquiries: EnquiryRecord[] };

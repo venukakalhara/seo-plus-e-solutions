@@ -8,6 +8,8 @@ export function isServerlessStorage(env=process.env,cwd=process.cwd()) {
  return env.VERCEL==='1'||Boolean(env.AWS_LAMBDA_FUNCTION_NAME)||cwd.replace(/\\/g,'/').startsWith('/var/task');
 }
 const schema=[
+ 'CREATE TABLE IF NOT EXISTS alerts(id TEXT PRIMARY KEY,kind TEXT NOT NULL,source TEXT NOT NULL,due INTEGER NOT NULL,expires TEXT,attempts INTEGER NOT NULL DEFAULT 0,retry INTEGER NOT NULL DEFAULT 0,sent INTEGER)',
+ 'CREATE INDEX IF NOT EXISTS alerts_due ON alerts(sent,due,retry)',
  'CREATE TABLE IF NOT EXISTS records(id TEXT PRIMARY KEY,kind TEXT NOT NULL,value TEXT NOT NULL)',
  'CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY,expires INTEGER NOT NULL)',
  'CREATE TABLE IF NOT EXISTS login_attempts(id INTEGER PRIMARY KEY,at INTEGER NOT NULL)',

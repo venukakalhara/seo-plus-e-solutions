@@ -1,7 +1,7 @@
 import { storageResponse } from '@/lib/storage-response';
 import { NextResponse } from 'next/server';
 import { authenticated, sameOrigin } from '@/lib/admin-auth';
-import { dashboard, saveProduct, saveEntry, saveOrder, updateEnquiry } from '@/lib/database';
+import { dashboard, saveProduct, saveEntry, saveOrder, updateEnquiry, issueDocument, saveSubscription } from '@/lib/database';
 export const runtime = 'nodejs';
 async function handleGET() {
   if (!await authenticated()) return NextResponse.json({ error: 'Please sign in.' }, { status: 401 });
@@ -15,8 +15,13 @@ async function handlePOST(request: Request) {
   try {
     const body = JSON.parse(raw);
     if (!body.value || typeof body.value !== 'object') throw new Error('Invalid content.');
+    if(body.type==='billing'){
+      const id=await issueDocument(body.value);
+      return NextResponse.json({id},{status:201,headers:{'Cache-Control':'no-store'}});
+    }
     if (body.type === 'product') await saveProduct(body.value);
     else if (body.type === 'entry') await saveEntry(body.value);
+    else if (body.type === 'subscription') await saveSubscription(body.value);
     else if (body.type === 'order') await saveOrder(body.value);
     else if (body.type === 'enquiry') await updateEnquiry(body.value);
     else throw new Error('Unknown content type.');

@@ -1,0 +1,63 @@
+.bill-tools,.bill-summary,.bill-line{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:18px 0}
+.bill-tools .admin-quiet,.bill-tools .button{min-height:46px}
+.bill-tools>:first-child{margin-right:auto}
+.bill-tools input{border-radius:8px;background:#0b1018;color:white;border:1px solid #ffffff30;padding:12px 16px;width:min(340px,100%);font-size:16px}
+.bill-editor h2{margin-bottom:24px}
+.bill-editor .bill-line{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr) minmax(0,1.5fr) auto;align-items:end}
+.bill-editor .bill-line label,.bill-summary label{margin:0;min-width:0}
+.bill-line button{height:48px}
+.bill-summary{justify-content:space-between;padding-block:18px;border-block:1px solid #ffffff26}
+.bill-summary strong{color:var(--gold);font-size:20px}
+.bill-record:hover{color:var(--gold)}
+.alerts{display:grid;gap:18px;--rule:#ffffff20}
+.alerts h2 .admin-quiet{margin-left:auto}
+.alerts p{font-size:14px;line-height:1.7;color:#c1cad7;margin:10px 0;overflow-wrap:anywhere}
+.alerts .report-row b{color:var(--gold)}
+.bill-paper{width:min(100%,210mm);margin:30px auto;background:white;padding:clamp(20px,5vw,56px);color:#151e2a;font:14px/1.6 Poppins,Arial,sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.bill-paper header,.bill-details,.bill-paper dl>div{display:flex;justify-content:space-between;gap:18px}
+.bill-paper header{border-bottom:3px solid #cea436;padding-bottom:24px;align-items:center}
+.bill-paper header>div,.bill-details>div{display:grid;gap:2px;min-width:0}
+.bill-paper header>div+div{text-align:right}
+.bill-paper header .brand{background:#060a11;border-radius:5px;padding:10px 16px;margin-bottom:10px;width:150px}
+.bill-paper header h2{font-size:32px;letter-spacing:-1px;font-weight:600;margin:0;line-height:1.4}
+.bill-paper header span,.bill-paper dt{color:#536070;font-size:13px}
+.bill-paper small{font-size:11px;color:#83601b;text-transform:uppercase;letter-spacing:.1em;font-weight:600}
+.bill-details{margin:32px 0}
+.bill-details strong{font-size:18px}
+.bill-details dl{flex-shrink:0}
+.bill-paper dl>div{align-items:baseline;padding:4px 0}
+.bill-paper dd{margin:0;font-weight:500;text-align:right}
+.bill-paper table{width:100%;border-collapse:collapse;text-align:right;table-layout:fixed}
+.bill-paper th,.bill-paper td{padding:14px 7px;vertical-align:top;border-bottom:1px solid #d9dfe5}
+.bill-paper th{background:#101b2a;color:white;font-size:12px;font-weight:500}
+.bill-paper :is(td,th):first-child{width:44%;text-align:left;padding-left:12px}
+.bill-paper :is(td,th):nth-child(2){width:10%}
+.bill-totals{width:min(100%,320px);margin:20px 0 30px auto}
+.bill-paper .bill-totals>div:last-child{border-block:2px solid #cea436;padding:12px 0;margin-top:6px;font-size:18px}
+.bill-paper .bill-totals>div:last-child dt{color:#101b2a;font-weight:600}
+.bill-paper section p{font-size:13px;color:#344255;margin-top:6px;white-space:pre-wrap}
+.bill-paper footer{margin-top:38px;border-top:1px solid #d9dfe5;padding-top:12px;font-size:11px;color:#536070;background:white}
+@media screen and (max-width:650px){
+ .bill-editor .bill-line{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto;border-top:1px solid #ffffff20;padding-top:16px}
+ .bill-line label:first-child{grid-column:1/-1}
+ .bill-tools input{width:100%}
+ .bill-paper header,.bill-details{flex-direction:column;align-items:stretch}
+ .bill-paper header>div+div{text-align:left}
+ .bill-paper :is(th,td){font-size:10px;padding:9px 2px}
+ .bill-paper :is(th,td):first-child{padding-left:4px;width:36%}
+ .bill-paper :is(th,td):nth-child(2){width:13%}
+ .bill-paper{font-size:12px;padding:14px}
+ .bill-summary label{width:100%}
+ .bill-tools .button{width:auto}
+}
+@media print{
+ @page{size:A4;margin:16mm}
+ html:has(.bill-paper){background:#fff!important;color-scheme:light}
+ body:has(.bill-paper),body:has(.bill-paper) .admin-shell{background:white!important;color:#121924;min-height:0}
+ body:has(.bill-paper) :is(.admin-header,.skip-link,.admin-main>:not(.bill-paper),nextjs-portal){display:none!important}
+ .admin-main:has(.bill-paper),.bill-paper{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+ .bill-paper{-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:10pt}
+ .bill-paper :is(header,tr,.bill-details,.bill-totals,footer){break-inside:avoid}
+ .bill-paper thead{display:table-header-group}
+ .bill-paper header .brand{display:inline-flex}
+}

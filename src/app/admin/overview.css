@@ -8,7 +8,7 @@
 .report-filters select,.range-switch {border-radius:9px;background:#0e141e;border:1px solid #ffffff24;color:#e1e6ec;padding:4px}
 .report-filters select {font-size:14px;padding:10px 14px}
 .report-filters label {display:flex;align-items:center;gap:8px;font-size:14px}
-.report-filters input {accent-color:var(--gold);width:18px;height:18px}
+.report-filters input[type=checkbox] {accent-color:var(--gold);width:18px;height:18px}
 .range-switch {gap:3px}
 .range-switch button {padding:9px 15px;font-weight:500;background:none;border:0;border-radius:6px;color:#c0c7d4;font-size:13px}
 .range-switch button:hover {background:#ffffff10}

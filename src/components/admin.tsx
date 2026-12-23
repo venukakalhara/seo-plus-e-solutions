@@ -5,6 +5,9 @@ import Link from './localized-link';
 import { Plus, LogOut, Pencil, RefreshCw, CheckCircle2 } from 'lucide-react';
 import { Brand } from './chrome';
 import { LanguageSwitch, useLanguage } from './language';
+import { Billing } from './admin-billing';
+import { Subscriptions } from './admin-subscriptions';
+import { AdminAlerts } from './admin-alerts';
 import { AdminOverview, type View } from './admin-overview';
 import { buildReport, orderStates, type Period } from '@/lib/admin-report';
 import { EnquiryEditor, EnquiryInbox } from './enquiry-inbox';
@@ -16,17 +19,21 @@ export function AdminLogin({configured}:{configured:boolean}) {
  return <main id="main" className="admin-login"><div className="admin-login-top"><Brand/><LanguageSwitch/></div><div className="eyebrow">SEO PLUS / ADMIN</div><h1>{t('Welcome back.','නැවත සාදරයෙන් පිළිගනිමු.')}</h1><p>{t('Manage subscriptions, orders and website content.','දායකත්ව, ඇණවුම් සහ වෙබ් අඩවි අන්තර්ගතය පාලනය කරන්න.')}</p>{configured?<form className="contact-form" onSubmit={submit}><label>{t('Admin password','පරිපාලක මුරපදය')}<input name="password" type="password" autoComplete="current-password" required maxLength={256}/></label>{error&&<p className="admin-error" role="alert">{error}</p>}<button className="button button-gold" disabled={busy}>{t(busy?'Signing in…':'Sign in',busy?'පිවිසෙමින්…':'පිවිසෙන්න')}</button></form>:<div className="admin-notice"><h2>{t('Set up your admin password','පරිපාලක මුරපදය සකස් කරන්න')}</h2><p>{t('On the computer/server running this website, run the command below once. It asks for a private password. Then return here and refresh.','මෙම වෙබ් අඩවිය ධාවනය වන පරිගණකයේ/සේවාදායකයේ පහත විධානය එක් වරක් ක්‍රියාත්මක කරන්න. එහිදී ඔබේ පෞද්ගලික මුරපදය ලබා දෙන්න. ඉන්පසු මෙම පිටුව refresh කරන්න.')}</p><code>npm run admin:setup</code></div>}<Link className="text-link" href="/">{t('← Back to website','← වෙබ් අඩවියට ආපසු')}</Link></main>;
 }
 
-type Tab='overview'|View['tab'];
+type Tab='subscriptions'|'overview'|'billing'|'alerts'|View['tab'];
 type Editing={type:'enquiry';value:EnquiryRecord}|{type:'product';value?:Product}|{type:'entry';value?:Entry}|{type:'order';value?:Order};
 export function AdminDashboard({initial,generatedAt}:{initial:DashboardData;generatedAt:string}) {
  const {t}=useLanguage();const router=useRouter();const [data,setData]=useState(initial);const [tab,setTab]=useState<Tab>('overview');
  const [period,setPeriod]=useState<Period>(30);
  const [asOf,setAsOf]=useState(generatedAt);
+ const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Colombo'}).format(new Date(asOf));
+ const horizon=new Date(Date.parse(today)+7*86400000).toISOString().slice(0,10);
+ const alertCount=data.orders.filter(order=>order.status==='pending'||(order.expiresOn&&order.expiresOn<=horizon&&['confirmed','completed'].includes(order.status))).length;
+ const [subscriptionId,setSubscriptionId]=useState('');
  const [scope,setScope]=useState<Partial<View>>({});
  const report=useMemo(()=>buildReport(data,asOf,period),[data,asOf,period]);
  function navigate(next:Tab,criteria:Partial<View>={}){
   if(!canLeave())return;
-  setScope(criteria);setFilter(criteria.newOnly?'new':'all');
+  setSubscriptionId('');setScope(criteria);setFilter(criteria.newOnly?'new':'all');
   setTab(next);setEditing(null);setQuery('');setError('');setNotice('');
   document.querySelector('.admin-tabs')?.scrollIntoView({block:'start'});
  }
@@ -68,7 +75,14 @@ export function AdminDashboard({initial,generatedAt}:{initial:DashboardData;gene
   if(editing.type==='enquiry')value.revision=editing.value.revision??0;
   if(editing.type==='product'){value.price=Number(value.price);value.published=form.has('published');value.available=form.has('available');}
   if(editing.type==='entry'){value.published=form.has('published');value.kind=editing.value?.kind || tab;}
-  if(editing.type==='order')value.quantity=Number(value.quantity);
+  if(editing.type==='order'){
+    value.quantity=Number(value.quantity);
+    value.revision=editing.value?.revision??0;
+    if(editing.value?.terms?.length){
+      value.productId=editing.value.productId;
+      value.quantity=editing.value.quantity;
+    }
+  }
   try{
    const response=await fetch('/api/admin/data',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:editing.type,value})});
    const result=await response.json();if(!response.ok)throw new Error(result.error);
@@ -86,9 +100,21 @@ export function AdminDashboard({initial,generatedAt}:{initial:DashboardData;gene
  return <div className="admin-shell"><header className="admin-header" onClickCapture={event=>{
    if(event.target instanceof Element && event.target.closest('a') && !event.metaKey && !event.ctrlKey && !event.shiftKey && !canLeave())event.preventDefault();
  }}><Brand/><span className="admin-badge">ADMIN</span><LanguageSwitch/><Link className="text-link" href="/store">{t('View store','වෙළඳසැල බලන්න')}</Link><button className="admin-quiet" onClick={signOut}><LogOut size={17}/>{t('Sign out','ඉවත් වන්න')}</button></header><main id="main" className="container admin-main"><div className="admin-title"><div className="eyebrow">SEO PLUS / BUSINESS MANAGER</div><h1>{t('Dashboard','පාලක පුවරුව')}</h1><p>{t('Manage enquiries, online order requests and your catalogue.','විමසීම්, වෙබ් ඇණවුම් ඉල්ලීම් සහ නිෂ්පාදන පාලනය කරන්න.')}</p></div>
- <div className="admin-tabs" role="tablist" aria-label={t('Manage content','අන්තර්ගතය පාලනය')} >{([['overview','Overview','සාරාංශය'],['enquiries','Enquiries','විමසීම්'],['products','Products','නිෂ්පාදන'],['orders','Orders','ඇණවුම්'],['blog','Blog','ලිපි'],['project','Projects','ව්‍යාපෘති']] as const).map(([id,en,si])=><button key={id} role="tab" aria-selected={tab===id} onClick={()=>navigate(id)}>{t(en,si)}{id==='enquiries'&&newCount>0&&<span className="inbox-count">{newCount}</span>}</button>)}</div>
+ <div className="admin-tabs" role="tablist" aria-label={t('Manage content','අන්තර්ගතය පාලනය')} >{([['overview','Overview','සාරාංශය'],['enquiries','Enquiries','විමසීම්'],['products','Products','නිෂ්පාදන'],['orders','Orders','ඇණවුම්'],['subscriptions','Subscriptions','දායකත්ව'],['billing','Billing','බිල්පත්'],['alerts','Alerts','දැනුම්දීම්'],['blog','Blog','ලිපි'],['project','Projects','ව්‍යාපෘති']] as const).map(([id,en,si])=><button key={id} role="tab" aria-selected={tab===id} onClick={()=>{if(id!==tab||editing)navigate(id);}}>{t(en,si)}{id==='enquiries'&&newCount>0&&<span className="inbox-count">{newCount}</span>}{id==='alerts'&&alertCount+newCount>0&&<span className="inbox-count">{alertCount+newCount}</span>}</button>)}</div>
  {error&&<p role="alert" className="admin-error">{error}</p>}{notice&&<p role="status" className="admin-success"><CheckCircle2 size={18}/>{notice}</p>}
- {tab==='overview'?
+ {tab==='subscriptions'?<Subscriptions initialOrder={subscriptionId} data={data} today={today} busy={busy} setBusy={setBusy} receive={receive}
+   setDirty={setDirty} leave={canLeave} refresh={refresh} openOrder={order=>{
+     navigate('orders');edit({type:'order',value:order});
+   }}/>:
+ tab==='billing'?<Billing data={data} today={today} busy={busy} setBusy={setBusy} setDirty={setDirty} leave={canLeave} refresh={refresh}/>:
+ tab==='alerts'?<AdminAlerts data={data} today={today} busy={busy} refresh={refresh} review={entry=>{
+   if(entry.type==='order' && ['confirmed','completed'].includes(entry.value.status)){
+     navigate('subscriptions');setSubscriptionId(entry.value.id);
+   }else{
+     navigate(entry.type==='order'?'orders':'enquiries');edit(entry);
+   }
+ }}/>:
+ tab==='overview'?
   <AdminOverview data={data} report={report} period={period} setPeriod={setPeriod}
     open={view=>navigate(view.tab,view)} refresh={refresh} busy={busy}/>:
  !editing?<><div className="admin-toolbar" data-tab={tab}><button className="button button-outline" onClick={refresh} disabled={busy}><RefreshCw size={17} aria-hidden="true"/><span>{t(busy?'Refreshing…':'Refresh records',busy?'යාවත්කාලීන කරමින්…':'වාර්තා යාවත්කාලීන කරන්න')}</span></button><input aria-label={t('Search records','වාර්තා සොයන්න')} placeholder={t('Search…','සොයන්න…')} value={query} onChange={e=>setQuery(e.target.value)}/>{tab!=='enquiries'&&<button className="button button-gold" onClick={()=>edit({type:tab==='products'?'product':tab==='orders'?'order':'entry'})}><Plus size={18}/>{t(tab==='orders'?'Record order':'Add new',tab==='orders'?'ඇණවුමක් සටහන් කරන්න':'අලුතින් එක් කරන්න')}</button>}</div>
@@ -116,7 +142,9 @@ export function AdminDashboard({initial,generatedAt}:{initial:DashboardData;gene
  {editing.type==='enquiry'&&<EnquiryEditor record={editing.value}/>}
  {editing.type==='product'&&<><div className="admin-form-grid"><Field name="title" label="Product name · English" value={editing.value?.title} max={160}/><Field name="titleSi" label="නිෂ්පාදන නම · සිංහල" value={editing.value?.titleSi} max={200}/><Field name="category" label={t('Category','කාණ්ඩය')} value={editing.value?.category} max={80}/><Field name="price" label={t('Price (LKR)','මිල (LKR)')} value={editing.value?.price} type="number" max={100000000}/><Field name="duration" label="Subscription duration · English" value={editing.value?.duration} max={100}/><Field name="durationSi" label="දායකත්ව කාලසීමාව · සිංහල" value={editing.value?.durationSi} max={100}/></div><Field area name="description" label="Description · English" value={editing.value?.description} max={3000}/><Field area name="descriptionSi" label="විස්තරය · සිංහල" value={editing.value?.descriptionSi} max={4000}/><label className="check-label"><input name="available" type="checkbox" defaultChecked={editing.value?.available??true}/>{t('Available to order (uncheck for sold out)','ඇණවුම් කළ හැකිය (අවසන් නම් ලකුණ ඉවත් කරන්න)')}</label><Visibility checked={editing.value?.published??false}/></>}
  {editing.type==='entry'&&<>{(editing.value?.kind||tab)==='project'&&<p className="admin-hint">{t('For real projects, include the client-approved context, work delivered and outcomes you can substantiate. Label concepts clearly; do not invent client results.','සැබෑ ව්‍යාපෘති සඳහා පාරිභෝගික අනුමැතිය ඇති විස්තර, කළ වැඩ සහ තහවුරු කළ හැකි ප්‍රතිඵල එක් කරන්න. සංකල්ප පැහැදිලිව නම් කරන්න.')}</p>}<div className="admin-form-grid"><Field name="title" label="Title · English" value={editing.value?.title} max={200}/><Field name="titleSi" label="මාතෘකාව · සිංහල" value={editing.value?.titleSi} max={240}/></div><Field area name="summary" label="Summary · English" value={editing.value?.summary} max={1000}/><Field area name="summarySi" label="සාරාංශය · සිංහල" value={editing.value?.summarySi} max={1500}/><Field area name="body" label="Content · English" value={editing.value?.body} max={20000}/><Field area name="bodySi" label="අන්තර්ගතය · සිංහල" value={editing.value?.bodySi} max={25000}/><p className="admin-hint">{t('Separate paragraphs with a blank line. Content is displayed as plain text.','ඡේද අතර හිස් පේළියක් තබන්න. අන්තර්ගතය සාමාන්‍ය පෙළ ලෙස පෙන්වයි.')}</p><Visibility checked={editing.value?.published??false}/></>}
- {editing.type==='order'&&<><div className="admin-form-grid"><label>{t('Subscription','දායකත්වය')}<select name="productId" required defaultValue={editing.value?.productId||''}><option value="" disabled>{t('Choose a product','නිෂ්පාදනයක් තෝරන්න')}</option>{data.products.map(p=><option key={p.id} value={p.id}>{p.title} — {p.duration}</option>)}</select></label><Field name="quantity" label={t('Quantity','ප්‍රමාණය')} type="number" integer value={editing.value?.quantity??1} max={1000}/><Field name="customer" label={t('Customer name','පාරිභෝගික නම')} value={editing.value?.customer} max={160}/><Field name="phone" label={t('Customer phone / contact','පාරිභෝගික දුරකථනය')} value={editing.value?.phone} max={100}/><label>{t('Order status','ඇණවුම් තත්ත්වය')}<select name="status" defaultValue={editing.value?.status||'pending'}>{(['pending','confirmed','completed','cancelled'] as const).map(s=><option key={s} value={s}>{statusLabel(s,t)}</option>)}</select></label></div><Field area name="notes" label={t('Notes (optional)','සටහන් (අත්‍යවශ්‍ය නොවේ)')} value={editing.value?.notes} required={false} max={2000}/>{!data.products.length&&<p className="admin-error">{t('Add a product before recording an order.','ඇණවුමක් සටහන් කිරීමට පෙර නිෂ්පාදනයක් එක් කරන්න.')}</p>}</>}
+ {editing.type==='order'&&<><div className="admin-form-grid"><label>{t('Subscription','දායකත්වය')}<select disabled={!!editing.value?.terms?.length} name="productId" required defaultValue={editing.value?.productId||''}><option value="" disabled>{t('Choose a product','නිෂ්පාදනයක් තෝරන්න')}</option>{data.products.map(p=><option key={p.id} value={p.id}>{p.title} — {p.duration}</option>)}</select></label>{editing.value?.terms?.length?<label>{t('Quantity','ප්‍රමාණය')}<input readOnly value={editing.value.quantity}/></label>:<Field name="quantity" label={t('Quantity','ප්‍රමාණය')} type="number" integer value={editing.value?.quantity??1} max={1000}/>}<Field name="customer" label={t('Customer name','පාරිභෝගික නම')} value={editing.value?.customer} max={160}/><Field name="phone" label={t('Customer phone / contact','පාරිභෝගික දුරකථනය')} value={editing.value?.phone} max={100}/><label>{t('Order status','ඇණවුම් තත්ත්වය')}<select name="status" defaultValue={editing.value?.status||'pending'}>{(['pending','confirmed','completed','cancelled'] as const).map(s=><option key={s} value={s}>{statusLabel(s,t)}</option>)}</select></label>
+ <label>{t('Subscription expiry · optional','දායකත්වය කල් ඉකුත් වන දිනය · අනිවාර්ය නැත')}<input type="date" name="expiresOn" readOnly={!!editing.value?.terms?.length} defaultValue={editing.value?.expiresOn??''}/>{!!editing.value?.terms?.length&&t('Manage dates in Subscriptions.','දායකත්ව යටතේ දින වෙනස් කරන්න.')}</label>
+ </div><Field area name="notes" label={t('Notes (optional)','සටහන් (අත්‍යවශ්‍ය නොවේ)')} value={editing.value?.notes} required={false} max={2000}/>{!data.products.length&&<p className="admin-error">{t('Add a product before recording an order.','ඇණවුමක් සටහන් කිරීමට පෙර නිෂ්පාදනයක් එක් කරන්න.')}</p>}</>}
  </fieldset><div className="admin-editor-actions"><button className="button button-gold" disabled={busy||(editing.type==='order'&&!data.products.length)}>{t(busy?'Saving…':'Save changes',busy?'සුරකිමින්…':'වෙනස්කම් සුරකින්න')}</button><button type="button" className="button button-outline" disabled={busy} onClick={()=>{if(canLeave()){setEditing(null);setError('')}}}>{t('Cancel','අවලංගු කරන්න')}</button></div></form>}
  </main></div>;
 }

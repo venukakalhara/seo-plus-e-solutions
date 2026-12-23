@@ -117,7 +117,7 @@ export function AdminOverview({data,report,period,setPeriod,open,refresh,busy}:P
         </button>;
       })}
     </div>
-    <p className="report-note">{t('Grouped by date received. Values use the original order price and current status. Payments are not tracked here.','ලැබුණු දිනය අනුව වාර්තා කර ඇත. මුල් ඇණවුම් මිල සහ වත්මන් තත්ත්වය භාවිත කරයි. ගෙවීම් මෙහි සටහන් නොවේ.')}</p>
+    <p className="report-note">{t('Grouped by date received. Values use the original order price and current status. See Subscriptions for payments received.','ලැබුණු දිනය අනුව වාර්තා කර ඇත. මුල් ඇණවුම් මිල සහ වත්මන් තත්ත්වය භාවිත කරයි. ලැබුණු ගෙවීම් සඳහා දායකත්ව බලන්න.')}</p>
     <div className="report-grid">
       <ActivityChart key={period} report={report}/>
       <section className="report-panel">

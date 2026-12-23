@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import {addDays,monthlyPayments,stateOf} from '../src/lib/subscriptions.ts';
+
+const today='2026-12-23';
+const initial={start:'2026-12-01',end:'2026-12-30',amount:150055,paidOn:'2026-11-29'};
+const renewal={start:'2026-12-31',end:'2027-01-30',amount:200050,paidOn:null};
+const order={status:'confirmed',terms:[initial]};
+assert.equal(stateOf({status:'confirmed',expiresOn:today},today),'setup');
+assert.equal(stateOf(order,today),'expiring');
+assert.equal(stateOf(order,initial.end),'expiring');
+assert.equal(stateOf(order,renewal.start),'expired');
+assert.equal(stateOf(order,'2026-11-29'),'scheduled');
+assert.equal(stateOf({...order,status:'cancelled'},today),'cancelled');
+order.terms.push(renewal);
+assert.equal(stateOf(order,today),'active');
+assert.equal(monthlyPayments([order],'2026-11'),150055);
+assert.equal(monthlyPayments([order],'2026-12'),0);
+renewal.paidOn=today;
+assert.equal(monthlyPayments([order],'2026-12'),200050);
+assert.equal(addDays('2028-02-28',1),'2028-02-29');
+assert.equal(addDays('2026-12-31',1),'2027-01-01');
+console.log('PASS: inclusive dates, subscription states, early renewals and receipt-month totals.');
