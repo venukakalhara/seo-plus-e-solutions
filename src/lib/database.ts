@@ -1,3 +1,4 @@
+import { enquiryStatuses, type EnquiryRecord } from './store-types';
 import { normalizeMobile } from './phone';
 import { randomUUID, randomBytes, createHash } from 'node:crypto';
 import type { Product, Entry, Order, DashboardData } from './store-types';
@@ -85,6 +86,25 @@ export async function saveOrder(input: Record<string, unknown>, persist=true): P
 }
 export async function dashboard(): Promise<DashboardData> {
   return { products: await records<Product>('product'), entries: await records<Entry>('entry'), orders: await records<Order>('order'), enquiries: await records('enquiry') };
+}
+
+export async function updateEnquiry(input: Record<string, unknown>) {
+  const id = text(input.id, 'Enquiry reference', 80);
+  const status = enquiryStatuses.find(item => item === input.status);
+  if (!status) throw new Error('Invalid enquiry status.');
+  const notes = text(input.notes, 'Private notes', 4000, false);
+  const row = await db().prepare("SELECT value FROM records WHERE kind='enquiry' AND id=?").get(id);
+  if (!row) throw new Error('Enquiry not found.');
+  const original = String(row.value);
+  const enquiry: EnquiryRecord = JSON.parse(original);
+  const revision = enquiry.revision ?? 0;
+  const conflict = 'This enquiry changed. Copy your notes, then refresh the records before editing again.';
+  if (input.revision !== revision) throw new Error(conflict);
+  // Only the follow-up fields are editable. Guard against a second save between read and write.
+  const next = { ...enquiry, status, notes, updatedAt: new Date().toISOString(), revision: revision + 1 };
+  const updated = await db().prepare("UPDATE records SET value=? WHERE kind='enquiry' AND id=? AND value=? RETURNING id")
+    .get(JSON.stringify(next), id, original);
+  if (!updated) throw new Error(conflict);
 }
 
 export async function createEnquiry(input: Record<string, unknown>) {

@@ -75,3 +75,18 @@ The integration test starts a production server on a free port using a separate 
 Use a separate database/token for Preview deployments so testing cannot alter production records. Runtime SQL uses bound parameters and the HTTP-only SDK import. Order creation and its private tracking token are written in one transaction. Cloud execution has been checked with a mocked SDK; a live database check still requires your account credentials.
 
 Reference: https://docs.turso.tech/integrations/vercel
+
+
+## Follow up on enquiries
+
+Open **Enquiries** in the admin dashboard. The number on the tab counts new requests.
+Search by name, phone, email, reference, service, message or private note. The status
+filters show counts for the current search. Older records start under **New**.
+
+Select **Review** to see the full original enquiry. Choose **New**, **Contacted**,
+**Quote sent** or **Closed** and save any internal notes. Saving does not notify the
+customer. Use the email or phone link to contact them separately. Keep credentials
+and payment details out of notes.
+
+If another admin saves the same enquiry first, copy your pending notes, cancel the
+edit, refresh the records and review the current version before saving again.

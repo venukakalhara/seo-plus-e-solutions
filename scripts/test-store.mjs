@@ -92,6 +92,22 @@ try {
   assert.equal(response.status,201);assert.ok((await response.json()).reference);
   const savedEnquiries=await (await request('/api/admin/data')).json();
   assert.ok(savedEnquiries.enquiries.some(e=>e.phone==='+94771234567'));
+  const original=savedEnquiries.enquiries[0];
+  const followUp={id:original.id,revision:0,status:'contacted',notes:'Private follow-up note',email:'ignored@example.com',message:'Ignore this edit'};
+  const update=await save('enquiry',followUp);
+  const reviewed=update.enquiries[0];
+  assert.equal(reviewed.status,'contacted');
+  assert.equal(reviewed.revision,1);
+  assert.equal(reviewed.notes,followUp.notes);
+  for(const field of ['email','message','phone','name','createdAt','service'])assert.equal(reviewed[field],original[field]);
+  for(const change of [{revision:0},{status:'unknown'},{notes:'x'.repeat(4001)},{id:'missing'}]){
+    const bad=await request('/api/admin/data',{method:'POST',body:{type:'enquiry',value:{...followUp,revision:1,...change}}});
+    assert.equal(bad.status,400);
+  }
+  const refreshed=await (await request('/api/admin/data')).json();
+  assert.deepEqual(refreshed.enquiries[0],reviewed);
+  assert.ok(!(await (await request('/contact')).text()).includes(followUp.notes));
+  console.log('PASS: enquiry updates, private notes, immutable submissions and stale edits.');
   for(const phone of [undefined,'','   ','123','abc0771234567','+447911123456'])assert.equal((await request('/api/enquiries',{method:'POST',body:{...enquiry,phone},authenticated:false})).status,400);
   assert.equal((await request('/api/enquiries',{method:'POST',body:{...enquiry,email:'invalid'},authenticated:false})).status,400);
   assert.equal((await request('/api/enquiries',{method:'POST',body:enquiry,requestOrigin:'https://untrusted.example',authenticated:false})).status,400);
