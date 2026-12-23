@@ -1,3 +1,4 @@
+import './overview.css';
 import { StorageUnavailable } from '@/components/storage-unavailable';
 import { StorageUnavailableError } from '@/lib/storage-error';
 import { AdminDashboard, AdminLogin } from '@/components/admin';
@@ -10,5 +11,5 @@ export default async function Page() {
  let data; let configured=false;
  try {if(await authenticated())data=await dashboard();else configured=await adminConfigured();}
  catch(error) {if(error instanceof StorageUnavailableError)return <StorageUnavailable admin/>;throw error;}
- return data?<AdminDashboard initial={data}/>:<AdminLogin configured={configured}/>;
+ return data?<AdminDashboard initial={data} generatedAt={new Date().toISOString()}/>:<AdminLogin configured={configured}/>;
 }

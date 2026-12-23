@@ -90,3 +90,17 @@ and payment details out of notes.
 
 If another admin saves the same enquiry first, copy your pending notes, cancel the
 edit, refresh the records and review the current version before saving again.
+
+## Overview reports
+
+The dashboard opens on the last 30 Sri Lankan calendar days including today.
+Select 7, 30 or 90 days to compare with the immediately preceding period.
+Counts use the date received and the latest order status. An order placed last
+month and completed today counts toward its original date. The value uses
+the saved unit price times quantity for completed orders only. It does not
+measure cash received. Click any metric or order status to inspect its records.
+
+The chart groups activity into 1, 3 or 9 days depending on the period.
+Select a group for the exact dates and counts. **Export CSV** downloads daily
+totals without customer details. **Needs attention** and **Catalogue & content**
+cover all dates. Use **Refresh** to load the latest records.
