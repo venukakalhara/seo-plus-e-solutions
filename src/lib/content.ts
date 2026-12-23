@@ -10,10 +10,10 @@ export const posts = [
  ['Automate the right things.','සුදුසු කාර්යයන් ස්වයංක්‍රීය කරන්න.','Choose one repetitive task with clear inputs and an owner. Keep a manual fallback, measure time saved and check output quality before expanding.','පැහැදිලි ආදාන සහ වගකිවයුතු පුද්ගලයකු ඇති පුනරාවර්තන කාර්යයක් තෝරන්න. අතින් ක්‍රියාත්මක කළ හැකි විකල්පයක් තබාගෙන, පුළුල් කිරීමට පෙර ඉතිරි වූ කාලය සහ ප්‍රතිඵලවල ගුණාත්මකභාවය පරීක්ෂා කරන්න.']
 ];
 export const titles:Record<string,[string,string,string,string]>={
- about:['Technology with a purpose.','අරමුණක් සහිත තාක්ෂණය.','Your goals are the starting point for everything we build.','අප ගොඩනඟන සෑම දෙයකම ආරම්භය ඔබේ අරමුණුයි.'],
- services:['IT & Digital Solutions','IT සහ ඩිජිටල් විසඳුම්','Connected expertise for your next stage of growth.','ඔබේ ව්‍යාපාරයේ ඊළඟ පියවර සඳහා අවශ්‍ය දැනුම සහ සහාය.'],
- solutions:['Built around your business.','ඔබේ ව්‍යාපාරයට ගැළපෙන විසඳුම්.','Start with your challenge. Find a practical way forward.','ඔබේ අභියෝගයෙන් ආරම්භ කර ප්‍රායෝගික විසඳුමක් සොයාගන්න.'],
- projects:['Explore what’s possible.','නිර්මාණ හැකියාවන් ගවේෂණය කරන්න.','Design concepts for your next digital experience.','ඔබේ ඊළඟ ඩිජිටල් අත්දැකීම සඳහා නිර්මාණ සංකල්ප.'],
+ about:["About SEO PLUS", "SEO PLUS ගැන", "We design websites, run marketing campaigns and connect the tools your team uses every day.", "අපි වෙබ් අඩවි නිර්මාණය කරමු, අලෙවිකරණ වැඩසටහන් මෙහෙයවමු, ඔබේ කණ්ඩායම දිනපතා භාවිත කරන මෙවලම් එකිනෙකට සම්බන්ධ කරමු."],
+ services:["IT & digital services", "IT සහ ඩිජිටල් සේවා", "From your first website to an automated order system, choose the services your business needs.", "පළමු වෙබ් අඩවියේ සිට ස්වයංක්‍රීය ඇණවුම් පද්ධතියක් දක්වා ඔබේ ව්‍යාපාරයට අවශ්‍ය සේවා තෝරන්න."],
+ solutions:["Business solutions", "ව්‍යාපාර විසඳුම්", "Find a starting point for reaching customers, selling online or reducing manual work.", "පාරිභෝගිකයන් වෙත ළඟා වීමට, අන්තර්ජාලය හරහා අලෙවි කිරීමට හෝ අතින් කරන වැඩ අඩු කිරීමට ක්‍රම සොයා බලන්න."],
+ projects:["Design concepts", "නිර්මාණ සංකල්ප", "Explore layouts for different types of businesses.", "විවිධ ව්‍යාපාර සඳහා සැලසුම් කළ වෙබ් අඩවි ආකෘති බලන්න."],
  blog:['Ideas & Insights','අදහස් සහ දැනුම','Practical perspectives on websites, search and automation.','වෙබ් අඩවි, සෙවුම් සහ ස්වයංක්‍රීයකරණය පිළිබඳ ප්‍රායෝගික අදහස්.'],
- contact:['Let’s build something great.','අගනා දෙයක් එක්ව ගොඩනඟමු.','Tell us about your goals and the challenges you want to solve.','ඔබේ අරමුණු සහ විසඳාගැනීමට අවශ්‍ය අභියෝග ගැන අපට කියන්න.'],
+ contact:["Request a quote", "මිල ගණන් විමසන්න", "Tell us what you need, when you need it and how to reach you.", "ඔබට අවශ්‍ය සේවාව, කාලසීමාව සහ ඔබව සම්බන්ධ කරගත හැකි ආකාරය අපට කියන්න."],
 };

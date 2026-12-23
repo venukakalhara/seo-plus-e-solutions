@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from './localized-link';
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, ChartNoAxesCombined, Code2, Globe, Megaphone, Search, Settings, CirclePlay, X, Pause, Play } from 'lucide-react';
+import { ArrowRight, ChartNoAxesCombined, ArrowUpRight, Globe, Search, Settings, CirclePlay, X, Pause, Play } from 'lucide-react';
 import { useLanguage } from './language';
 import { Stats } from './stats';
 import { HeroMotion } from './hero-motion';
@@ -24,25 +24,23 @@ export function ReferenceHome({motion=false,onToggleMotion}:{motion?:boolean;onT
    <div className="matched-hero-shade"/>
    <div className="reference-container matched-hero-inner">
     <div className="matched-hero-copy">
-     <div className="matched-kicker"><span>{t('IT SOLUTIONS','IT විසඳුම්')}</span><i>•</i><span>{t('DIGITAL GROWTH','ඩිජිටල් වර්ධනය')}</span><i>•</i><span>{t('BUSINESS AUTOMATION','ව්‍යාපාර ස්වයංක්‍රීයකරණය')}</span></div>
-     <h1><span>{t('Innovative','නවෝත්පාදන')}</span><span className="matched-gold">{t('Digital Solutions','ඩිජිටල් විසඳුම්')}</span><span className="hero-final-line">{t('for a Smarter Tomorrow','සුහුරු හෙට දවසක් සඳහා')}</span></h1>
-     <p>{t('At SEO PLUS, we combine technology, creativity and strategy','SEO PLUS හි අපි තාක්ෂණය, නිර්මාණශීලීත්වය සහ උපායමාර්ග එක් කර')}<br className="hero-paragraph-break"/>{t('to help businesses grow, automate and succeed in the digital world.','ව්‍යාපාර ඩිජිටල් ලෝකයේ වර්ධනය කිරීමට, ස්වයංක්‍රීය කිරීමට සහ සාර්ථක වීමට සහාය වෙමු.')}</p>
+     <div className="matched-kicker">SEO PLUS E-SOLUTIONS</div>
+     <h1><span>{t('Digital solutions','ව්‍යාපාර වර්ධනයට')}</span><span className="matched-gold">{t('built for growth.','ඩිජිටල් විසඳුම්')}</span></h1>
+     <p>{t('We build websites, help customers find you online and automate the everyday work that slows your team down.','අපි ඔබේ ව්‍යාපාරයට වෙබ් අඩවි නිර්මාණය කරමු. අලුත් පාරිභෝගිකයන් වෙත ළඟා වීමටත් දිනපතා වැඩ පහසු කරගැනීමටත් උදව් කරමු.')}</p>
      <div className="matched-actions"><Link className="button button-gold" href="/services">{t('Our Services','අපගේ සේවා')}<ArrowRight size={19}/></Link><Intro/></div>
-     <Stats motion={motion}/>
-    </div>
-    <div className="hero-labels" aria-label={t('Our expertise','අපගේ විශේෂඥතාව')}>
-     <Link href="/solutions" className="expertise-badge badge-growth"><ChartNoAxesCombined/><span>{t('Business','ව්‍යාපාර')}<br/>{t('Growth','වර්ධනය')}</span></Link>
-     <Link href="/services" className="expertise-badge badge-marketing"><Megaphone/><span>{t('Digital','ඩිජිටල්')}<br/>{t('Marketing','අලෙවිකරණය')}</span></Link>
-     <Link href="/services" className="expertise-badge badge-web"><Code2/><span>{t('Web','වෙබ්')}<br/>{t('Development','සංවර්ධනය')}</span></Link>
-     <Link href="/solutions" className="expertise-badge badge-automation"><Settings/><span>{t('Automation','ස්වයංක්‍රීය')}<br/>{t('Solutions','විසඳුම්')}</span></Link>
     </div>
    </div>
-   {onToggleMotion&&<button className="hero-motion-toggle" onClick={onToggleMotion} aria-pressed={!motion}>{motion?<Pause size={13}/>:<Play size={13}/>} {t(motion?'Pause animation':'Play animation',motion?'චලනය නවත්වන්න':'චලනය අරඹන්න')}</button>}
+   {onToggleMotion&&<button className="hero-motion-toggle" onClick={onToggleMotion} aria-label={t(motion?"Pause animation":"Play animation",motion?"චලනය නවත්වන්න":"චලනය අරඹන්න")}>{motion?<Pause size={13}/>:<Play size={13}/>}</button>}
   </section>
+  <Stats/>
   <section className="matched-services">
    <div className="reference-container">
-    <div className="matched-services-heading" data-reveal><div className="section-label"><span/>{t('OUR SERVICES','අපගේ සේවා')}<span/></div><h2>{t('Comprehensive','පුළුල්')} <span className="matched-gold">{t('IT & Digital Solutions','IT සහ ඩිජිටල් විසඳුම්')}</span></h2><p>{t('From web development to digital marketing, we provide end-to-end solutions','වෙබ් සංවර්ධනයේ සිට ඩිජිටල් අලෙවිකරණය දක්වා, අපි සම්පූර්ණ විසඳුම් සපයමු')}<br/>{t('to help your business grow in the digital era.','ඩිජිටල් යුගයේ ඔබේ ව්‍යාපාරය වර්ධනය කිරීමට.')}</p></div>
-    <div className="matched-service-grid">{services.map((s,i)=><Link data-reveal href="/services" key={s.name[0]} className={`matched-service-card matched-service-${i}`}><div className="matched-service-icon"><s.icon size={35} strokeWidth={1.8}/></div><h3>{t(s.name[0],s.name[1])}</h3><p>{t(s.text[0],s.text[1])}</p><ArrowRight className="service-arrow" size={22}/></Link>)}</div>
+    <div className="matched-services-heading" data-reveal>
+     <div><div className="home-eyebrow">{t('OUR SERVICES','අපගේ සේවා')}</div>
+     <h2>{t('What we do','අපි කරන දේ')}</h2></div>
+     <Link href="/services" className="text-link">{t('View all services','සියලු සේවා බලන්න')} <ArrowRight size={18}/></Link>
+    </div>
+    <div className="matched-service-grid">{services.map((s,i)=><Link data-reveal href="/services" key={s.name[0]} className={`matched-service-card matched-service-${i}`}><div className="matched-service-icon"><s.icon size={35} strokeWidth={1.8}/></div><h3>{t(s.name[0],s.name[1])}</h3><p>{t(s.text[0],s.text[1])}</p><ArrowUpRight className="service-arrow" size={21} aria-hidden="true"/></Link>)}</div>
    </div>
   </section>
  </div>;

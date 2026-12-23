@@ -20,7 +20,7 @@ export function Store({ products }: { products: Product[] }) {
   ), [products, category, availableOnly, search]);
   return <><Header/><main id="main">
     <section className="container page-heading store-heading"><div className="eyebrow">SEO PLUS / {t('SOFTWARE STORE', 'මෘදුකාංග වෙළඳසැල')}</div>
-      <h1>{t('Your next digital upgrade.', 'ඔබේ ඊළඟ ඩිජිටල් පියවර.')}<br/><span className="gold-text">{t('Software subscriptions.', 'මෘදුකාංග දායකත්වයන්.')}</span></h1>
+      <h1>{t('Software subscriptions', 'මෘදුකාංග දායකත්ව')}</h1>
       <p>{t('Explore subscriptions and submit an order request. We will contact you to arrange payment and activation.', 'දායකත්වයක් තෝරා ඇණවුම් ඉල්ලීම යවන්න. ගෙවීම සහ සක්‍රිය කිරීම සකස් කිරීමට අප ඔබ අමතන්නෙමු.')}</p>
       <div className="store-steps">{[[Package,'Choose a subscription','දායකත්වයක් තෝරන්න'],[MessageCircle,'Submit a request','ඉල්ලීම යවන්න'],[CheckIcon,'Arrange activation','සක්‍රිය කිරීම සකස් කරගන්න']].map(([Icon,en,si],i)=>{const Component=Icon as typeof Package;return <span key={i}><Component size={18}/>{t(en as string,si as string)}</span>})}</div>
     </section>

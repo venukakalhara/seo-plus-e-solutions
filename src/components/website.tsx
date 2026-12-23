@@ -1,7 +1,7 @@
 'use client';
 import Link from './localized-link';
 import { ArrowRight, Code2, Search, Megaphone, Workflow, Globe } from 'lucide-react';
-import { Header, Footer } from './chrome';
+import { Header, Footer, navigation } from './chrome';
 import { useLanguage } from './language';
 import { ServiceDetails } from './service-details';
 import { Enquiry } from './enquiry';
@@ -18,7 +18,7 @@ function ServiceCards({full=false}:{full?:boolean}) {const {t}=useLanguage();ret
 export function Website({page='home',entries=[]}:{page?:string;entries?:Entry[]}) {
  const {t}=useLanguage(); const heading=titles[page];
  return <div id="top"><Header/><main id="main">
- {page==='home'?<HomeExperience/>:<section className="container page-heading"><div className="eyebrow">SEO PLUS / {t(page.toUpperCase(), 'ඩිජිටල් විසඳුම්')}</div><h1>{t(heading?.[0]||'',heading?.[1]||'')}</h1><p>{t(heading?.[2]||'',heading?.[3]||'')}</p></section>}
+ {page==='home'?<HomeExperience/>:<section className="container page-heading"><div className="eyebrow">SEO PLUS / {t(page.toUpperCase(), navigation.find(([slug])=>slug===page)?.[2] || 'ඩිජිටල් විසඳුම්')}</div><h1>{t(heading?.[0]||'',heading?.[1]||'')}</h1><p>{t(heading?.[2]||'',heading?.[3]||'')}</p></section>}
  {(page==='blog'||page==='projects')&&<PublishedContent entries={entries}/>}
  {page==='services'&&<><section className="container page-content"><ServiceCards full/></section><ServiceDetails/></>}
  {page==='about'&&<section className="container page-content about-content"><article><h2>{t('Your partner in digital growth.','ඩිජිටල් වර්ධනයේ ඔබේ සහකරු.')}</h2><p>{t('SEO PLUS brings web development, digital marketing, search strategy and business automation together. We start by understanding your business, then shape the right design and technology around it.','SEO PLUS වෙබ් සංවර්ධනය, ඩිජිටල් අලෙවිකරණය, සෙවුම් උපායමාර්ග සහ ව්‍යාපාර ස්වයංක්‍රීයකරණය එක් කරයි. අපි මුලින් ඔබේ ව්‍යාපාරය තේරුම් ගෙන ඊට ගැළපෙන නිර්මාණය සහ තාක්ෂණය සැලසුම් කරමු.')}</p></article><div className="solution">{[['Understand your goals','ඔබේ අරමුණු හඳුනාගැනීම'],['Design a clear direction','පැහැදිලි සැලැස්මක් සකස් කිරීම'],['Build and test carefully','සංවර්ධනය සහ පරීක්ෂාව'],['Prepare for launch','දියත් කිරීමට සූදානම් කිරීම']].map(([en,si],i)=><p key={en}><span className="gold-text">0{i+1} / </span>{t(en,si)}</p>)}</div></section>}
